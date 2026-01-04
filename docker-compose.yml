@@ -1,0 +1,17 @@
+services:
+  rabbitmq:
+    image: rabbitmq:3.12-management
+    container_name: rabbitmq_restaurant
+    ports:
+      - "15672:15672"
+      - "5672:5672"
+      - "5552:5552"
+    environment:
+      - RABBITMQ_SERVER_ADDITIONAL_ERL_ARGS=-rabbitmq_stream advertised_host localhost
+    # แก้ไขบรรทัดนี้: ลบ --indexless ออก
+    command: bash -c "rabbitmq-plugins enable rabbitmq_stream && rabbitmq-server"
+    volumes:
+      - rabbitmq_data:/var/lib/rabbitmq
+
+volumes:
+  rabbitmq_data:
